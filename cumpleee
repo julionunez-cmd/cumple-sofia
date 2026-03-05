@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Sofía ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+overflow:hidden;
+perspective:1200px;
+}
+
+/* CONTENEDOR */
+
+.scene{
+position:relative;
+}
+
+/* SOBRE */
+
+.envelope{
+position:relative;
+width:340px;
+height:210px;
+cursor:pointer;
+transform-style:preserve-3d;
+}
+
+/* base del sobre */
+
+.base{
+position:absolute;
+width:100%;
+height:100%;
+background:#ffd6e5;
+border-radius:6px;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* tapa */
+
+.flap{
+position:absolute;
+width:100%;
+height:100%;
+background:#ffc4d6;
+clip-path:polygon(0 0,100% 0,50% 55%);
+transform-origin:top;
+transition:transform 1s;
+}
+
+/* CARTA */
+
+.letter{
+
+position:absolute;
+top:10px;
+left:50%;
+
+width:320px;
+padding:30px;
+
+background:white;
+border-radius:12px;
+box-shadow:0 30px 60px rgba(0,0,0,0.35);
+
+text-align:center;
+
+transform:translateX(-50%) translateZ(-50px) scale(0.9);
+
+opacity:0;
+
+transition:all 1.4s cubic-bezier(.23,1.01,.32,1);
+
+z-index:20;
+}
+
+/* animacion al abrir */
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.open .letter{
+
+opacity:1;
+
+transform:translateX(-50%) translateZ(250px) scale(1);
+
+}
+
+/* TEXTO */
+
+h1{
+color:#ff4d6d;
+margin-bottom:10px;
+}
+
+p{
+color:#444;
+margin:10px 0;
+line-height:1.5;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* CORAZONES */
+
+.heart{
+position:absolute;
+bottom:-20px;
+width:16px;
+height:16px;
+background:#ff4d6d;
+transform:rotate(45deg);
+animation:float linear infinite;
+}
+
+.heart:before,
+.heart:after{
+content:"";
+position:absolute;
+width:16px;
+height:16px;
+background:#ff4d6d;
+border-radius:50%;
+}
+
+.heart:before{
+top:-8px;
+left:0;
+}
+
+.heart:after{
+left:-8px;
+top:0;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(45deg);
+opacity:0;
+}
+
+30%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-110vh) rotate(45deg);
+opacity:0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+<div class="envelope" onclick="openEnvelope()" id="env">
+
+<div class="flap"></div>
+<div class="base"></div>
+
+<div class="letter">
+
+<h1>Sofía ❤️</h1>
+
+<p>
+Hoy no empieza solo un cumpleaños.
+</p>
+
+<p>
+Empieza algo más especial.
+</p>
+
+<p>
+Durante los próximos <b>7 días</b>  
+recibirás un pequeño regalo virtual cada día.
+</p>
+
+<p>
+Porque alguien como tú  
+merece más que un solo día.
+</p>
+
+<p><b>Bienvenida a tu semana de cumpleaños 🎂</b></p>
+
+<button onclick="music()">Nuestra canción 🎵</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function openEnvelope(){
+document.getElementById("env").classList.add("open")
+}
+
+/* corazones */
+
+function heart(){
+
+const h=document.createElement("div")
+h.className="heart"
+
+h.style.left=Math.random()*100+"vw"
+h.style.animationDuration=(4+Math.random()*4)+"s"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),8000)
+
+}
+
+setInterval(heart,180)
+
+/* musica */
+
+function music(){
+window.open("https://www.youtube.com/watch?v=JkK8g6FMEXE")
+}
+
+</script>
+
+</body>
+</html>
